@@ -1,0 +1,27 @@
+# Python virtual environments
+venv/
+.venv/
+
+# Python installation folder
+Python311/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Deep learning models
+*.pth
+*.pt
+*.h5
+*.keras
+*.ckpt
+
+# Frontend
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment files
+.env

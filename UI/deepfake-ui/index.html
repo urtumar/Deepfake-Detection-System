@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Deepfake Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 40px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            font-size: 16px;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Deepfake Video Detection</h2>
+
+    <input type="file" id="videoInput" accept="video/*">
+    <br>
+    <button onclick="uploadVideo()">Upload & Analyze</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+async function uploadVideo() {
+    const input = document.getElementById("videoInput");
+    const resultDiv = document.getElementById("result");
+
+    if (input.files.length === 0) {
+        alert("Please select a video file");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("video", input.files[0]);
+
+    resultDiv.innerHTML = "Analyzing... ⏳";
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/upload", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (data.error) {
+            resultDiv.innerHTML = "Error: " + data.error;
+        } else {
+            resultDiv.innerHTML = `
+                Prediction: ${data.prediction} <br>
+                Confidence: ${data.confidence} <br>
+                ${data.reason ? "Note: " + data.reason : ""}
+            `;
+        }
+    } catch (err) {
+        resultDiv.innerHTML = "Failed to connect to backend";
+    }
+}
+</script>
+
+</body>
+</html>

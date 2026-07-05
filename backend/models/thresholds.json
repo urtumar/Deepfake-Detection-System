@@ -1,0 +1,5 @@
+{
+    "opt_threshold": 0.5669,
+    "real_threshold": 0.4669,
+    "fake_threshold": 0.6669
+}
